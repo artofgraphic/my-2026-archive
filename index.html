@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustofa’s 2026: from screens to products</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eaee;--card:#fff;--ink:#17181c;--soft:#555966;--sel:#1464f4;--line:#c5c8d1;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1e23;--card:#282a31;--ink:#f1f2f5;--soft:#b3b7c3;--sel:#6aa0ff;--line:#454854}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(2.4rem,10vw,4.4rem);line-height:1;margin:0 0 16px}
+h2{margin:0 0 6px;font-size:1.5rem;line-height:1.2}
+p{margin:0 0 12px}
+.when{color:var(--sel);font-size:.9rem;margin:40px 0 6px}
+article{background:var(--card);border:2px solid var(--line);padding:20px}
+article:hover,article:focus-within{border-color:var(--sel)}
+summary{cursor:pointer;color:var(--sel)}
+details p{margin-top:10px;color:var(--soft)}
+.shot{aspect-ratio:16/10;border:1px dashed var(--line);display:grid;place-items:center;color:var(--soft);margin:12px 0;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+footer{margin-top:56px}
+</style>
+</head>
+<body>
+<main>
+<h1>My 2026: from screens to products</h1>
+<p>I’m Mustofa, a product designer in Ilorin, Nigeria. These are five pieces of work that shaped my year.</p>
+<div id="list"></div>
+<footer>
+<h2>What 2027 looks like</h2>
+<p>Moving further from designing screens to owning products.</p>
+<p><a href="https://contra.com/mustofaalameen" style="color:var(--sel)">See my portfolio</a></p>
+</footer>
+</main>
+<script>
+// Edit your dates and words here. Screenshots go in the repo as the file named in "img".
+const work=[
+{when:"Add month",title:"Cutting a quote request to three steps",what:"A request-for-quotation flow for a B2B client.",lesson:"The old flow had five steps. Simplifying it meant solving a business problem, not only restyling screens.",img:"quote.png"},
+{when:"Add month",title:"Flowwbook",what:"An appointment booking and management platform.",lesson:"I designed around how a business operates: bookings, deposits and customer details.",img:"flowwbook.png"},
+{when:"Add month",title:"Oqelvo",what:"School management software, where I’m Founding Product Designer.",lesson:"I started thinking about the whole product, including how to prevent incomplete and duplicate records.",img:"oqelvo.png"},
+{when:"Add month",title:"AI exam preparation",what:"A learning and assessment concept for JAMB and O-Level students.",lesson:"I designed for learning outcomes, with diagnostics, levels and mastery tracking.",img:"exam.png"},
+{when:"Add month",title:"Virex (concept)",what:"A fintech dashboard exploration.",lesson:"I explored how to make money information feel organised and calm.",img:"virex.png"}
+];
+const list=document.getElementById("list");
+work.forEach(w=>{
+list.insertAdjacentHTML("beforeend",`<p class="when">${w.when}</p><article><h2>${w.title}</h2><p>${w.what}</p><div class="shot"><img src="${w.img}" alt="${w.title} screenshot" onerror="this.replaceWith('Screenshot: ${w.img}')"></div><details><summary>What I learned</summary><p>${w.lesson}</p></details></article>`);
+});
+</script>
+</body>
+</html>
